@@ -1,0 +1,12 @@
+.git
+.venv
+__pycache__
+*.pyc
+.env
+.env.*
+*.env
+samples
+output
+*.mp4
+*.mov
+*.webm

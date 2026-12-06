@@ -1,0 +1,3 @@
+# Queue worker dependencies. Local transcode.py still needs only the standard library.
+# The deployment owner installs these during Docker build; no installation was run here.
+boto3>=1.34,<2

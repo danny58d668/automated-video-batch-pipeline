@@ -1,0 +1,3 @@
+# AWS Lambda Python 3.12 includes boto3. For a separately packaged SDK or local
+# development, install this dependency yourself; no installation was performed.
+boto3>=1.34,<2

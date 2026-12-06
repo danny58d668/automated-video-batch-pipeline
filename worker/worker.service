@@ -1,0 +1,19 @@
+[Unit]
+Description=CAB432 A3 EC2 video transcoding worker
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/cab432-a3/service.env
+ExecStartPre=-/usr/bin/docker rm -f cab432-a3-worker
+ExecStart=/usr/bin/docker run --rm --name cab432-a3-worker --network host --cpus 1 --memory 512m --env-file /etc/cab432-a3/worker.env ${WORKER_IMAGE} queue
+ExecStop=/usr/bin/docker stop --time 45 cab432-a3-worker
+Restart=always
+RestartSec=10
+TimeoutStopSec=90
+
+[Install]
+WantedBy=multi-user.target
